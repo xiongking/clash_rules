@@ -4,6 +4,8 @@ payload:
   - DOMAIN-SUFFIX,gh-proxy.com
   - DOMAIN-SUFFIX,4d4y.com
   # - DOMAIN-SUFFIX,cloudflare.com
+  - DOMAIN,api.cloudflare.com
+  - DOMAIN,dash.cloudflare.com
   - DOMAIN-SUFFIX,clearlyreader.com
   - DOMAIN-SUFFIX,canonical.com
   - DOMAIN-SUFFIX,firefox.com
