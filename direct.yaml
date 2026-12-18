@@ -1,4 +1,16 @@
 payload:
+
+  # 1. Tailscale 控制平面、STUN 与 DERP 探测域名后缀直连
+  - DOMAIN-SUFFIX,tailscale.com,DIRECT
+  - DOMAIN-SUFFIX,tailscale.io,DIRECT
+
+  # 2. 源 IP 为 10.0.0.200（NAS）且为 UDP 41641 或 3478 端口的流量直连
+  - AND,((SRC-IP-CIDR,10.0.0.200/32),(NETWORK,UDP),(DST-PORT,41641)),DIRECT
+  - AND,((SRC-IP-CIDR,10.0.0.200/32),(NETWORK,UDP),(DST-PORT,3478)),DIRECT
+
+  # （可选但强烈建议）补充 Tailscale 内网网段直连，防止回环
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+
   - DOMAIN-SUFFIX,timingcap.com
   - DOMAIN-SUFFIX,xiongnas.top
   - DOMAIN-SUFFIX,gh-proxy.com
